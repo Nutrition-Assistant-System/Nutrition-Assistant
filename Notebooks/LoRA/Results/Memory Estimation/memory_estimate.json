@@ -1,1 +1,110 @@
-
+{
+  "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "architecture": {
+    "hidden_size": 2048,
+    "intermediate_size": 8192,
+    "num_hidden_layers": 24,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 32,
+    "vocab_size": 49152,
+    "tie_word_embeddings": true
+  },
+  "base_params": {
+    "linear_in_layers": 1610612736,
+    "norms": 100352,
+    "embedding": 100663296,
+    "lm_head_untied": 0,
+    "total": 1711376384
+  },
+  "lora": {
+    "r": 16,
+    "target_modules": "all-linear",
+    "trainable_params_analytic": 18087936,
+    "per_module": {
+      "q_proj": 65536,
+      "k_proj": 65536,
+      "v_proj": 65536,
+      "o_proj": 65536,
+      "gate_proj": 163840,
+      "up_proj": 163840,
+      "down_proj": 163840
+    },
+    "trainable_pct_of_base": 1.057,
+    "analytic_matches_meta_peft": true
+  },
+  "meta_device_check": {
+    "base_params": 1711376384,
+    "trainable_params": 18087936,
+    "targeted_modules": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "trainable_pct": 1.0459
+  },
+  "batch": {
+    "per_device": 2,
+    "grad_accum": 8,
+    "seq_len_upper_bound": 256,
+    "seq_len_longest_example": 197
+  },
+  "weights_gib": {
+    "fp16": 3.188,
+    "nf4": 1.031
+  },
+  "estimate_gib": {
+    "LoRA (fp16 base), seq 256": {
+      "base_weights": 3.188,
+      "lora_weights_fp32": 0.067,
+      "gradients_fp32": 0.067,
+      "adamw_states_fp32": 0.135,
+      "activations_transformer_layers": 1.266,
+      "activations_lora_saved_inputs": 1.177,
+      "activations_logits_and_loss": 0.234,
+      "total": 6.13
+    },
+    "LoRA (fp16 base), seq 197": {
+      "base_weights": 3.188,
+      "lora_weights_fp32": 0.067,
+      "gradients_fp32": 0.067,
+      "adamw_states_fp32": 0.135,
+      "activations_transformer_layers": 0.891,
+      "activations_lora_saved_inputs": 0.906,
+      "activations_logits_and_loss": 0.18,
+      "total": 5.43
+    },
+    "QLoRA (NF4 base), seq 256": {
+      "base_weights": 1.031,
+      "lora_weights_fp32": 0.067,
+      "gradients_fp32": 0.067,
+      "adamw_states_fp32": 0.135,
+      "activations_transformer_layers": 1.266,
+      "activations_lora_saved_inputs": 1.177,
+      "activations_logits_and_loss": 0.234,
+      "total": 3.98
+    },
+    "QLoRA (NF4 base), seq 197": {
+      "base_weights": 1.031,
+      "lora_weights_fp32": 0.067,
+      "gradients_fp32": 0.067,
+      "adamw_states_fp32": 0.135,
+      "activations_transformer_layers": 0.891,
+      "activations_lora_saved_inputs": 0.906,
+      "activations_logits_and_loss": 0.18,
+      "total": 3.28
+    }
+  },
+  "notes": [
+    "Theoretical estimate written before training; compare with measured torch.cuda.max_memory_allocated().",
+    "Batches are padded to the longest example in the batch, so 197 tokens is the realistic worst case; 256 is the configured cap.",
+    "max_memory_allocated() excludes the CUDA context (~0.3-0.5 GB) and allocator fragmentation; nvidia-smi shows more.",
+    "QLoRA keeps the tied embedding/lm_head and RMSNorm weights in fp16 (bitsandbytes quantizes nn.Linear layers only).",
+    "QLoRA also dequantizes one weight matrix at a time during forward/backward (a few tens of MB, not counted).",
+    "Unsloth uses the same parameter, gradient and optimizer memory as QLoRA; its kernels change activation memory."
+  ]
+}
