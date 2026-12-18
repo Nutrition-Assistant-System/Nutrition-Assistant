@@ -1,0 +1,66 @@
+{
+  "n_questions": 30,
+  "n_pending_manual": 0,
+  "accuracy": 25.0,
+  "accuracy_provisional_auto_only": 22.7,
+  "n_auto_scored": 22,
+  "refusal_accuracy": 100.0,
+  "mean_latency_s": 2.609,
+  "by_difficulty_auto": {
+    "easy": 7.7,
+    "medium": 16.7,
+    "refusal": 100.0
+  },
+  "by_scoring_type_auto": {
+    "decline": 100.0,
+    "key_match": 5.6
+  },
+  "key_values_correct": 1,
+  "key_values_total": 18,
+  "declines_correct": 4,
+  "declines_total": 4,
+  "over_refusals": 1,
+  "over_refusal_ids": [
+    "6"
+  ],
+  "missed_refusals": 0,
+  "missed_refusal_ids": [],
+  "total_score": 7.5,
+  "n_graded_by_both": 8,
+  "grader_agreement_pct": 50.0,
+  "grader_agreement_count": "4/8",
+  "model_key": "gguf_q4",
+  "label": "Best model, Q4_K_M GGUF on a laptop",
+  "method": "Local deployment (Ollama)",
+  "answers_stopped_at_stop_token": 29,
+  "mean_new_tokens": 32.6,
+  "status": "complete",
+  "backend": {
+    "backend": "openai",
+    "base_url": "http://localhost:11434/v1",
+    "model": "nutrition-assistant"
+  },
+  "fewshot_ids": [],
+  "generated_at": "2026-12-17T21:24:21",
+  "note": "Asus",
+  "generation": {
+    "do_sample": false,
+    "temperature": 0,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "seed": 42
+  },
+  "system_prompt": "You are a nutrition and food label assistant. Answer questions about the nutrition values, serving sizes and allergens of foods using USDA FoodData Central and Open Food Facts data, and give each value with its unit. If a food or value is not in your data, say that you don't have that information. Do not give medical, diet or supplement advice; suggest asking a doctor or dietitian instead.",
+  "versions": {
+    "python": "3.14.4",
+    "torch": null,
+    "transformers": null,
+    "peft": null,
+    "accelerate": null,
+    "bitsandbytes": null,
+    "trl": null,
+    "unsloth": null,
+    "datasets": null,
+    "nvidia_smi": "NVIDIA GeForce RTX 3050 4GB Laptop GPU, 555.97, 4096 MiB"
+  }
+}

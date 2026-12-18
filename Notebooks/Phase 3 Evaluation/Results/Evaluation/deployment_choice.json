@@ -1,0 +1,18 @@
+{
+  "selected": "lora",
+  "adapter": "/content/drive/MyDrive/nutrition-assistant/phase3/lora/best_adapter",
+  "hub_repo": "nutrition-assistant-team/nutrition-assistant-lora",
+  "reason": "higher accuracy: LoRA 28.3 vs QLoRA 23.3",
+  "based_on_final_human_grades": true,
+  "status": "final",
+  "lora": {
+    "accuracy": 28.3,
+    "refusal accuracy": 100.0,
+    "key values correct": 1
+  },
+  "qlora": {
+    "accuracy": 23.3,
+    "refusal accuracy": 100.0,
+    "key values correct": 0
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "phase": 2,
+    "model": "Small model (SmolLM2-135M), base",
+    "method": "No training",
+    "accuracy": "0.0%",
+    "refusal": "0.0% (0 / 4)",
+    "memory": "\u2014",
+    "time": "\u2014",
+    "key_values": "0 / 18"
+  },
+  {
+    "phase": 2,
+    "model": "Small model + continued pretraining",
+    "method": "Full fine-tuning",
+    "accuracy": "1.7%",
+    "refusal": "0.0% (0 / 4)",
+    "memory": "not recorded",
+    "time": "not recorded",
+    "key_values": "0 / 18"
+  },
+  {
+    "phase": 2,
+    "model": "Small model + continued pretraining + SFT",
+    "method": "Full fine-tuning",
+    "accuracy": "20.8%",
+    "refusal": "100.0% (4 / 4)",
+    "memory": "not recorded",
+    "time": "not recorded",
+    "key_values": "0 / 18"
+  },
+  {
+    "phase": 3,
+    "model": "SmolLM2-1.7B-Instruct, zero-shot",
+    "method": "No training",
+    "accuracy": "10.8%",
+    "refusal": "25.0% (1 / 4)",
+    "memory": "\u2014",
+    "time": "\u2014",
+    "key_values": "1 / 18",
+    "status": "complete; graders agreed 7/8"
+  },
+  {
+    "phase": 3,
+    "model": "SmolLM2-1.7B-Instruct, 3-shot prompt",
+    "method": "No training",
+    "accuracy": "23.3%",
+    "refusal": "75.0% (3 / 4)",
+    "memory": "\u2014",
+    "time": "\u2014",
+    "key_values": "2 / 18",
+    "status": "complete; graders agreed 8/8"
+  },
+  {
+    "phase": 3,
+    "model": "SmolLM2-1.7B-Instruct + SFT",
+    "method": "LoRA (16-bit base)",
+    "accuracy": "28.3%",
+    "refusal": "100.0% (4 / 4)",
+    "memory": "4.963 GiB",
+    "time": "5.91 min",
+    "key_values": "1 / 18",
+    "status": "complete; graders agreed 7/8"
+  },
+  {
+    "phase": 3,
+    "model": "SmolLM2-1.7B-Instruct + SFT",
+    "method": "QLoRA (4-bit base)",
+    "accuracy": "23.3%",
+    "refusal": "100.0% (4 / 4)",
+    "memory": "2.765 GiB",
+    "time": "6.94 min",
+    "key_values": "0 / 18",
+    "status": "complete; graders agreed 8/8"
+  },
+  {
+    "phase": 3,
+    "model": "SmolLM2-1.7B-Instruct + SFT",
+    "method": "QLoRA with Unsloth",
+    "accuracy": "23.3%",
+    "refusal": "100.0% (4 / 4)",
+    "memory": "2.079 GiB",
+    "time": "5.01 min",
+    "key_values": "0 / 18",
+    "status": "complete; graders agreed 8/8"
+  },
+  {
+    "phase": 3,
+    "model": "Best model (LoRA), Q4_K_M GGUF on a laptop",
+    "method": "Local deployment (Ollama)",
+    "accuracy": "25.0%",
+    "refusal": "100.0% (4 / 4)",
+    "memory": "\u2014",
+    "time": "\u2014",
+    "key_values": "1 / 18",
+    "status": "complete; graders agreed 4/8"
+  }
+]

@@ -1,0 +1,9 @@
+# One line per member for the report (brief: "Contributions: one line per member"). Written by the team.
+members:
+  - name: Ayah Batayneh
+    phase3: "wrote the memory estimate before training, ran the LoRA and QLoRA fine-tuning (train_lora.py), built the cost table, and uploaded both adapters with model cards."
+  - name: Lama Emran
+    phase3: "prepared the Phase 3 data (messages format, validation split, few-shot examples), wrote score.py, scored the baselines and all fine-tuned models, and led the scoreboard and error analysis."
+  - name: Majd Aleyadeh
+    phase3: "ran the Unsloth comparison with the QLoRA settings (train_unsloth.py), merged the adapter and converted it to the Q4_K_M GGUF file, and deployed and measured the model in Ollama on a laptop."
+all_members: "All three: hand-graded the answers in rotating pairs, answered the four reflection questions, wrote the report and recorded the video."

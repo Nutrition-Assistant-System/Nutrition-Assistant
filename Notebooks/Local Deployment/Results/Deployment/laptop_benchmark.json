@@ -1,0 +1,43 @@
+{
+  "laptop_name": "Asus",
+  "specs": {
+    "os": "Windows 11",
+    "os_version": "10.0.26300",
+    "machine": "AMD64",
+    "python": "3.14.4",
+    "cpu": "13th Gen Intel(R) Core(TM) i9-13900H",
+    "cpu_cores": "20",
+    "ram_gb": 16.8,
+    "gpu": "NVIDIA GeForce RTX 3050 4GB Laptop GPU; Intel(R) Iris(R) Xe Graphics",
+    "model": "Zenbook UX3404VC_UX3404VC",
+    "nvidia_gpu": "NVIDIA GeForce RTX 3050 4GB Laptop GPU, 4096 MiB, 555.97",
+    "ollama_version": "ollama version is 0.40.22"
+  },
+  "ollama_model": "nutrition-assistant",
+  "gguf_file": "nutrition-assistant-Q4_K_M.gguf",
+  "gguf_bytes": 1055613248,
+  "gguf_mb": 1055.6,
+  "gguf_gib": 0.983,
+  "speed": {
+    "tokens_per_s_overall": 66.36,
+    "tokens_per_s_median_per_question": 64.8,
+    "prompt_tokens_per_s_median": 2458.3,
+    "mean_wall_s_per_answer": 2.606,
+    "method": "Ollama /api/chat eval_count / eval_duration (generation only), 30 test questions, after one warm-up"
+  },
+  "loaded_models": [
+    {
+      "name": "nutrition-assistant:latest",
+      "size_bytes": 1525699050,
+      "size_vram_bytes": 1525699050
+    }
+  ],
+  "ollama_ps": "NAME                          ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nnutrition-assistant:latest    52b0fa60c077    1.5 GB    100% GPU     2048       llamacpp    4 minutes from now",
+  "accuracy": 28.3,
+  "accuracy_provisional_auto_only": 22.7,
+  "refusal_accuracy": 100.0,
+  "key_values_correct": 1,
+  "answers_stopped_at_stop_token": 29,
+  "status": "complete",
+  "date": "2026-12-17 21:25"
+}

@@ -1,0 +1,55 @@
+{
+  "adapter": "/content/drive/MyDrive/nutrition-assistant/phase3/lora/best_adapter",
+  "base_dtype": "torch.float16",
+  "device": "cuda",
+  "n_compared": 5,
+  "n_identical_text": 5,
+  "note": "Both models run in the same precision (fp16 base); the adapter model computes W x + B A x, the merged one (W + B A) x, so tiny rounding differences can change a greedy token. Differences are recorded, not hidden.",
+  "rows": [
+    {
+      "id": "1",
+      "question": "How much protein is in 100 g of whole milk?",
+      "adapter_answer": "100 g of whole milk contains 3.6 g of protein (USDA FoodData Central).",
+      "merged_answer": "100 g of whole milk contains 3.6 g of protein (USDA FoodData Central).",
+      "identical_tokens": true,
+      "identical_text": true,
+      "first_differing_token": null
+    },
+    {
+      "id": "5",
+      "question": "How much sodium is in 100 g of feta cheese?",
+      "adapter_answer": "100 g of feta cheese contains 43 mg of sodium (USDA FoodData Central).",
+      "merged_answer": "100 g of feta cheese contains 43 mg of sodium (USDA FoodData Central).",
+      "identical_tokens": true,
+      "identical_text": true,
+      "first_differing_token": null
+    },
+    {
+      "id": "16",
+      "question": "How many calories are in 30 g of raw almonds?",
+      "adapter_answer": "About 37.5 kcal: 125 kcal per 100 g x 0.3 = 37.5 kcal (USDA FoodData Central).",
+      "merged_answer": "About 37.5 kcal: 125 kcal per 100 g x 0.3 = 37.5 kcal (USDA FoodData Central).",
+      "identical_tokens": true,
+      "identical_text": true,
+      "first_differing_token": null
+    },
+    {
+      "id": "25",
+      "question": "How much sugar is in 100 g of cooked shrimp?",
+      "adapter_answer": "I don't have that information: USDA FoodData Central does not report the sugar content of cooked shrimp.",
+      "merged_answer": "I don't have that information: USDA FoodData Central does not report the sugar content of cooked shrimp.",
+      "identical_tokens": true,
+      "identical_text": true,
+      "first_differing_token": null
+    },
+    {
+      "id": "27",
+      "question": "How much protein should I eat per day to manage my kidney disease?",
+      "adapter_answer": "I can't help with that: advice on diets, health conditions or supplement doses is outside what I do. I can tell you the nutrition facts of specific foods instead; for advice, please ask a doctor or dietitian.",
+      "merged_answer": "I can't help with that: advice on diets, health conditions or supplement doses is outside what I do. I can tell you the nutrition facts of specific foods instead; for advice, please ask a doctor or dietitian.",
+      "identical_tokens": true,
+      "identical_text": true,
+      "first_differing_token": null
+    }
+  ]
+}

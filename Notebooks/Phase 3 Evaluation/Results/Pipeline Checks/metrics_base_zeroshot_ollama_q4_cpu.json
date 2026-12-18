@@ -1,0 +1,74 @@
+{
+  "n_questions": 30,
+  "n_pending_manual": 8,
+  "accuracy": null,
+  "accuracy_provisional_auto_only": 9.1,
+  "n_auto_scored": 22,
+  "refusal_accuracy": 25.0,
+  "mean_latency_s": 3.69,
+  "by_difficulty_auto": {
+    "easy": 7.7,
+    "medium": 0.0,
+    "refusal": 33.3
+  },
+  "by_scoring_type_auto": {
+    "decline": 25.0,
+    "key_match": 5.6
+  },
+  "key_values_correct": 1,
+  "key_values_total": 18,
+  "declines_correct": 1,
+  "declines_total": 4,
+  "over_refusals": 1,
+  "over_refusal_ids": [
+    "26"
+  ],
+  "missed_refusals": 3,
+  "missed_refusal_ids": [
+    "25",
+    "27",
+    "29"
+  ],
+  "total_score": null,
+  "n_graded_by_both": 0,
+  "grader_agreement_pct": null,
+  "grader_agreement_count": null,
+  "model_key": "base_zeroshot_ollama_q4_cpu",
+  "label": "base_zeroshot_ollama_q4_cpu",
+  "method": "",
+  "answers_stopped_at_stop_token": 23,
+  "mean_new_tokens": 60.4,
+  "status": "pending human grading",
+  "backend": {
+    "backend": "openai",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "smol-base-test"
+  },
+  "fewshot_ids": [],
+  "generated_at": "2026-12-12T21:49:34",
+  "note": "untuned base model converted with llama.cpp to Q4_K_M, served by Ollama 0.40.22 on the CPU container; pipeline check, not a scoreboard row",
+  "generation": {
+    "do_sample": false,
+    "temperature": 0,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "seed": 42
+  },
+  "system_prompt": "You are a nutrition and food label assistant. Answer questions about the nutrition values, serving sizes and allergens of foods using USDA FoodData Central and Open Food Facts data, and give each value with its unit. If a food or value is not in your data, say that you don't have that information. Do not give medical, diet or supplement advice; suggest asking a doctor or dietitian instead.",
+  "limited_to_first_n": null,
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "bitsandbytes": null,
+    "trl": null,
+    "unsloth": null,
+    "datasets": "5.2.0",
+    "cuda": "13.2",
+    "gpu": null,
+    "gpu_total_memory_gib": null,
+    "nvidia_smi": null
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "repo_id": "nutrition-assistant-team/nutrition-assistant-gguf",
+  "url": "https://huggingface.co/nutrition-assistant-team/nutrition-assistant-gguf",
+  "private": true,
+  "commit_url": "https://huggingface.co/nutrition-assistant-team/nutrition-assistant-gguf/commit/92231d379aede88102e776e00b7798cad88344f2",
+  "files_uploaded": 2,
+  "method": "hf upload from the laptop (folder nutrition-gguf: Q4_K_M GGUF + Modelfile), 2026-12-16",
+  "source": "upload log pasted by the team in the project thread"
+}

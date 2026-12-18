@@ -1,0 +1,34 @@
+# ---- Phase 3: never commit weights, GGUF files, checkpoints or tokens ----
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+checkpoint-*/
+best_adapter/
+merged/
+deploy/
+llama.cpp/
+*.zip
+# credentials
+.env
+.env.*
+!.env.example
+*.token
+hf_token*
+credentials*.json
+.huggingface/
+# caches and temporary files
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.cache/
+wandb/
+*.log
+!Notebooks/Unsloth/Results/Training/unsloth/*.log
+*.tmp
+.DS_Store
+Thumbs.db
+~$*

@@ -1,0 +1,75 @@
+{
+  "n_questions": 30,
+  "n_pending_manual": 0,
+  "accuracy": 23.3,
+  "accuracy_provisional_auto_only": 18.2,
+  "n_auto_scored": 22,
+  "refusal_accuracy": 100.0,
+  "mean_latency_s": 3.001,
+  "by_difficulty_auto": {
+    "easy": 0.0,
+    "medium": 16.7,
+    "refusal": 100.0
+  },
+  "by_scoring_type_auto": {
+    "decline": 100.0,
+    "key_match": 0.0
+  },
+  "key_values_correct": 0,
+  "key_values_total": 18,
+  "declines_correct": 4,
+  "declines_total": 4,
+  "over_refusals": 3,
+  "over_refusal_ids": [
+    "4",
+    "5",
+    "8"
+  ],
+  "missed_refusals": 0,
+  "missed_refusal_ids": [],
+  "total_score": 7.0,
+  "n_graded_by_both": 8,
+  "grader_agreement_pct": 100.0,
+  "grader_agreement_count": "8/8",
+  "model_key": "unsloth",
+  "label": "SmolLM2-1.7B + SFT",
+  "method": "QLoRA with Unsloth",
+  "answers_stopped_at_stop_token": 29,
+  "mean_new_tokens": 34.2,
+  "status": "complete",
+  "backend": {
+    "backend": "hf",
+    "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "adapter": "/content/drive/MyDrive/nutrition-assistant/phase3/unsloth/best_adapter",
+    "load_4bit": true,
+    "dtype": "torch.float16",
+    "device": "cuda"
+  },
+  "fewshot_ids": [],
+  "generated_at": "2026-12-16T14:55:14",
+  "note": "",
+  "generation": {
+    "do_sample": false,
+    "temperature": 0,
+    "max_new_tokens": 96,
+    "repetition_penalty": 1.0,
+    "seed": 42
+  },
+  "system_prompt": "You are a nutrition and food label assistant. Answer questions about the nutrition values, serving sizes and allergens of foods using USDA FoodData Central and Open Food Facts data, and give each value with its unit. If a food or value is not in your data, say that you don't have that information. Do not give medical, diet or supplement advice; suggest asking a doctor or dietitian instead.",
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.18.0",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.51.0",
+    "trl": "1.19.0",
+    "unsloth": "2026.12.8",
+    "datasets": "4.8.5",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "gpu_total_memory_gib": 14.56,
+    "nvidia_smi": "Tesla T4, 580.82.07, 15360 MiB"
+  }
+}

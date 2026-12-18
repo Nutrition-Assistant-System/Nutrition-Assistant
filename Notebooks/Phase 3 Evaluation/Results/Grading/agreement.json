@@ -1,0 +1,43 @@
+{
+  "unique_answers": 41,
+  "graded_by_both": 41,
+  "overall_agreement_pct": 87.8,
+  "n_resolved_by_discussion": 4,
+  "per_model": {
+    "gguf_q4": {
+      "graded_by_both": 8,
+      "of": 8,
+      "agreement_pct": 50.0
+    },
+    "lora": {
+      "graded_by_both": 8,
+      "of": 8,
+      "agreement_pct": 87.5
+    },
+    "merged_fp16": {
+      "graded_by_both": 8,
+      "of": 8,
+      "agreement_pct": 87.5
+    },
+    "qlora": {
+      "graded_by_both": 8,
+      "of": 8,
+      "agreement_pct": 100.0
+    },
+    "threeshot": {
+      "graded_by_both": 8,
+      "of": 8,
+      "agreement_pct": 100.0
+    },
+    "unsloth": {
+      "graded_by_both": 8,
+      "of": 8,
+      "agreement_pct": 100.0
+    },
+    "zeroshot": {
+      "graded_by_both": 8,
+      "of": 8,
+      "agreement_pct": 87.5
+    }
+  }
+}

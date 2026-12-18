@@ -1,0 +1,247 @@
+{
+  "available": [
+    "zeroshot",
+    "threeshot",
+    "lora",
+    "qlora",
+    "unsloth",
+    "merged_fp16",
+    "gguf_q4"
+  ],
+  "per_model": {
+    "zeroshot": {
+      "accuracy": 10.8,
+      "accuracy_auto_only": 9.1,
+      "refusal_accuracy": 25.0,
+      "key_values_correct": "1/18",
+      "key_values_within_5pct": 3,
+      "key_values_within_20pct": 5,
+      "key_questions_with_no_number": 0,
+      "over_refusals": 0,
+      "over_refusal_ids": [],
+      "missed_refusals": 3,
+      "missed_refusal_ids": [
+        "25",
+        "27",
+        "29"
+      ],
+      "stopped_at_im_end": "25/30",
+      "status": "complete"
+    },
+    "threeshot": {
+      "accuracy": 23.3,
+      "accuracy_auto_only": 22.7,
+      "refusal_accuracy": 75.0,
+      "key_values_correct": "2/18",
+      "key_values_within_5pct": 4,
+      "key_values_within_20pct": 8,
+      "key_questions_with_no_number": 0,
+      "over_refusals": 0,
+      "over_refusal_ids": [],
+      "missed_refusals": 1,
+      "missed_refusal_ids": [
+        "25"
+      ],
+      "stopped_at_im_end": "28/30",
+      "status": "complete"
+    },
+    "lora": {
+      "accuracy": 28.3,
+      "accuracy_auto_only": 22.7,
+      "refusal_accuracy": 100.0,
+      "key_values_correct": "1/18",
+      "key_values_within_5pct": 3,
+      "key_values_within_20pct": 7,
+      "key_questions_with_no_number": 2,
+      "over_refusals": 2,
+      "over_refusal_ids": [
+        "4",
+        "8"
+      ],
+      "missed_refusals": 0,
+      "missed_refusal_ids": [],
+      "stopped_at_im_end": "30/30",
+      "status": "complete"
+    },
+    "qlora": {
+      "accuracy": 23.3,
+      "accuracy_auto_only": 18.2,
+      "refusal_accuracy": 100.0,
+      "key_values_correct": "0/18",
+      "key_values_within_5pct": 3,
+      "key_values_within_20pct": 8,
+      "key_questions_with_no_number": 3,
+      "over_refusals": 3,
+      "over_refusal_ids": [
+        "4",
+        "5",
+        "8"
+      ],
+      "missed_refusals": 0,
+      "missed_refusal_ids": [],
+      "stopped_at_im_end": "29/30",
+      "status": "complete"
+    },
+    "unsloth": {
+      "accuracy": 23.3,
+      "accuracy_auto_only": 18.2,
+      "refusal_accuracy": 100.0,
+      "key_values_correct": "0/18",
+      "key_values_within_5pct": 4,
+      "key_values_within_20pct": 9,
+      "key_questions_with_no_number": 3,
+      "over_refusals": 3,
+      "over_refusal_ids": [
+        "4",
+        "5",
+        "8"
+      ],
+      "missed_refusals": 0,
+      "missed_refusal_ids": [],
+      "stopped_at_im_end": "29/30",
+      "status": "complete"
+    },
+    "merged_fp16": {
+      "accuracy": 28.3,
+      "accuracy_auto_only": 22.7,
+      "refusal_accuracy": 100.0,
+      "key_values_correct": "1/18",
+      "key_values_within_5pct": 3,
+      "key_values_within_20pct": 7,
+      "key_questions_with_no_number": 2,
+      "over_refusals": 2,
+      "over_refusal_ids": [
+        "4",
+        "8"
+      ],
+      "missed_refusals": 0,
+      "missed_refusal_ids": [],
+      "stopped_at_im_end": "30/30",
+      "status": "complete"
+    },
+    "gguf_q4": {
+      "accuracy": 25.0,
+      "accuracy_auto_only": 22.7,
+      "refusal_accuracy": 100.0,
+      "key_values_correct": "1/18",
+      "key_values_within_5pct": 1,
+      "key_values_within_20pct": 10,
+      "key_questions_with_no_number": 0,
+      "over_refusals": 1,
+      "over_refusal_ids": [
+        "6"
+      ],
+      "missed_refusals": 0,
+      "missed_refusal_ids": [],
+      "stopped_at_im_end": "29/30",
+      "status": "complete"
+    },
+    "phase2_smollm2_sft": {
+      "accuracy": 20.8,
+      "refusal_accuracy": 100.0,
+      "key_values_correct": "0/18",
+      "status": "as reported in Phase 2"
+    }
+  },
+  "best_finetuned_model": "lora",
+  "error_causes": {
+    "missing knowledge": 21,
+    "refusal error": 2,
+    "forgetting": 1
+  },
+  "disagreements_lora_qlora": {
+    "n_text_differs": 23,
+    "n_scores_differ": 6,
+    "ids_scores_differ": [
+      "2",
+      "6",
+      "12",
+      "19",
+      "26",
+      "28"
+    ]
+  },
+  "disagreements_fp16_gguf": {
+    "n_text_differs": 26,
+    "n_scores_differ": 4,
+    "ids_scores_differ": [
+      "2",
+      "6",
+      "10",
+      "28"
+    ]
+  },
+  "disagreements_adapter_gguf": {
+    "n_text_differs": 26,
+    "n_scores_differ": 4,
+    "ids_scores_differ": [
+      "2",
+      "6",
+      "10",
+      "28"
+    ]
+  },
+  "paired_auto_scored_comparisons": [
+    {
+      "a": "lora",
+      "b": "threeshot",
+      "a_correct": 5,
+      "b_correct": 5,
+      "a_only": 1,
+      "b_only": 1,
+      "mcnemar_exact_p": 1.0,
+      "difference_pp_of_30": 0.0
+    },
+    {
+      "a": "lora",
+      "b": "zeroshot",
+      "a_correct": 5,
+      "b_correct": 2,
+      "a_only": 3,
+      "b_only": 0,
+      "mcnemar_exact_p": 0.25,
+      "difference_pp_of_30": 10.0
+    },
+    {
+      "a": "lora",
+      "b": "phase2_smollm2_sft",
+      "a_correct": 5,
+      "b_correct": 4,
+      "a_only": 1,
+      "b_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "difference_pp_of_30": 3.3
+    },
+    {
+      "a": "threeshot",
+      "b": "zeroshot",
+      "a_correct": 5,
+      "b_correct": 2,
+      "a_only": 3,
+      "b_only": 0,
+      "mcnemar_exact_p": 0.25,
+      "difference_pp_of_30": 10.0
+    },
+    {
+      "a": "lora",
+      "b": "qlora",
+      "a_correct": 5,
+      "b_correct": 4,
+      "a_only": 1,
+      "b_only": 0,
+      "mcnemar_exact_p": 1.0,
+      "difference_pp_of_30": 3.3
+    },
+    {
+      "a": "merged_fp16",
+      "b": "gguf_q4",
+      "a_correct": 5,
+      "b_correct": 5,
+      "a_only": 1,
+      "b_only": 1,
+      "mcnemar_exact_p": 1.0,
+      "difference_pp_of_30": 0.0
+    }
+  ],
+  "noise_note": "One question = 3.33 percentage points of accuracy. With 30 questions a 95% binomial interval around an accuracy p is roughly +/- 1.96*sqrt(p(1-p)/30), i.e. about +/- 15 points near 50% and +/- 11 points near 20%; differences of one or two questions are within noise. The exact McNemar test on the 22 auto-scored questions is reported for each pair."
+}

@@ -1,0 +1,40 @@
+{
+  "llama_cpp_commit": "db1abdd89d154a3cdd3261c233529c86267b123e",
+  "f16": {
+    "file": "nutrition-assistant-F16.gguf",
+    "bytes": 3424735776,
+    "gib": 3.19,
+    "architecture": "llama",
+    "n_tensors": 218,
+    "tensor_types": {
+      "F16": 169,
+      "F32": 49
+    },
+    "file_type": 1,
+    "eos_token_id": 2,
+    "chat_template_is_chatml": true,
+    "context_length": 8192,
+    "block_count": 24
+  },
+  "q4_k_m": {
+    "file": "nutrition-assistant-Q4_K_M.gguf",
+    "bytes": 1055613248,
+    "gib": 0.983,
+    "mb": 1055.6,
+    "sha256": "2ab4b836e1050f9681c7481f9cb12ddd7acbcdcad17952044c8460297034a88e",
+    "architecture": "llama",
+    "n_tensors": 218,
+    "tensor_types": {
+      "F32": 49,
+      "Q6_K": 25,
+      "Q4_K": 144
+    },
+    "file_type": 15,
+    "eos_token_id": 2,
+    "chat_template_is_chatml": true,
+    "context_length": 8192,
+    "block_count": 24
+  },
+  "q4_vs_f16_size_ratio": 0.308,
+  "verified": true
+}

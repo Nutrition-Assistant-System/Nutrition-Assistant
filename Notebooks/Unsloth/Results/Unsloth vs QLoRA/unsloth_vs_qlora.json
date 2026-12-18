@@ -1,0 +1,65 @@
+{
+  "measured_peak_gpu_memory_gib": {
+    "qlora": 2.765,
+    "unsloth": 2.079,
+    "abs_diff_unsloth_minus_qlora": -0.686,
+    "pct_diff": -24.8
+  },
+  "training_time_min": {
+    "qlora": 6.94,
+    "unsloth": 5.01,
+    "abs_diff_unsloth_minus_qlora": -1.93,
+    "pct_diff": -27.8
+  },
+  "best_val_loss": {
+    "qlora": 0.2955,
+    "unsloth": 0.2942,
+    "abs_diff_unsloth_minus_qlora": -0.0013,
+    "pct_diff": -0.4
+  },
+  "adapter_size_mb": {
+    "qlora": 69.05,
+    "unsloth": 69.05,
+    "abs_diff_unsloth_minus_qlora": 0.0,
+    "pct_diff": 0.0
+  },
+  "trainable_params": {
+    "qlora": 18087936,
+    "unsloth": 18087936,
+    "abs_diff_unsloth_minus_qlora": 0,
+    "pct_diff": 0.0
+  },
+  "accuracy": {
+    "qlora": 23.3,
+    "unsloth": 23.3,
+    "abs_diff_unsloth_minus_qlora": 0.0,
+    "pct_diff": 0.0
+  },
+  "accuracy_auto_only": {
+    "qlora": 18.2,
+    "unsloth": 18.2,
+    "abs_diff_unsloth_minus_qlora": 0.0,
+    "pct_diff": 0.0
+  },
+  "refusal_accuracy": {
+    "qlora": 100.0,
+    "unsloth": 100.0,
+    "abs_diff_unsloth_minus_qlora": 0.0,
+    "pct_diff": 0.0
+  },
+  "key_values_correct": {
+    "qlora": 0,
+    "unsloth": 0,
+    "abs_diff_unsloth_minus_qlora": 0,
+    "pct_diff": null
+  },
+  "unsloth_install_error": null,
+  "differences": [
+    "Model loaded through unsloth.FastLanguageModel (Unsloth's own NF4 loading and patched Llama kernels: fused RoPE/RMSNorm/cross-entropy Triton kernels, custom LoRA autograd).",
+    "Unsloth quantization config: {'bnb_4bit_compute_dtype': torch.float16, 'bnb_4bit_quant_type': 'nf4', 'bnb_4bit_use_double_quant': True, 'llm_int8_enable_fp32_cpu_offload': False, 'llm_int8_has_fp16_weight': False, 'llm_int8_skip_modules': ['lm_head', 'multi_modal_projector', 'merger', 'modality_projection', 'mm_projector', 'router', 'mlp.gate', 'block_sparse_moe.gate', 'moe.gate', 'shared_expert_gate', 'mamba', 'audio_tower', 'vision_tower', 'visual', 'vision_embedder', 'embed_vision', 'embed_audio', 'score', 'classifier', 'qa_outputs'], 'llm_int8_threshold': 6.0, 'load_in_4bit': True, 'load_in_8bit': False, 'quant_method': 'bitsandbytes'}",
+    "use_exact_model_name=True, fix_tokenizer=False, offload_embedding=False so Unsloth loads and quantizes the same checkpoint, tokenizer and GPU placement as standard QLoRA.",
+    "lora_dropout=0.05 kept for comparability; Unsloth's fastest path assumes dropout 0, so this may reduce its speed-up.",
+    "Gradient checkpointing off in both runs (Unsloth's default 'unsloth' checkpointing would save memory but costs speed).",
+    "Same transformers Trainer loop, data collator, optimizer, scheduler and step count as standard QLoRA (shared/training.py)."
+  ]
+}
