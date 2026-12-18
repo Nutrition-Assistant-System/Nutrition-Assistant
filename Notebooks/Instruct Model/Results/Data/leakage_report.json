@@ -1,0 +1,75 @@
+{
+  "n_test_identifiers": 25,
+  "test_identifiers": [
+    "fdc:168191",
+    "fdc:168409",
+    "fdc:168462",
+    "fdc:168877",
+    "fdc:168878",
+    "fdc:169704",
+    "fdc:169705",
+    "fdc:170093",
+    "fdc:170567",
+    "fdc:171265",
+    "fdc:171284",
+    "fdc:171477",
+    "fdc:172421",
+    "fdc:173410",
+    "fdc:173420",
+    "fdc:173424",
+    "fdc:173757",
+    "fdc:173944",
+    "fdc:175180",
+    "off:0016000487697",
+    "off:0038000148101",
+    "off:0884912126016",
+    "off:3159470000120",
+    "off:5000127163096",
+    "off:7613031473113"
+  ],
+  "exact_question_matches": [],
+  "identifier_overlaps": [],
+  "near_duplicates_jaccard_0.8": [
+    {
+      "pair_id": 289,
+      "test_id": "4",
+      "jaccard": 0.818
+    },
+    {
+      "pair_id": 316,
+      "test_id": "2",
+      "jaccard": 0.8
+    },
+    {
+      "pair_id": 380,
+      "test_id": "2",
+      "jaccard": 0.8
+    },
+    {
+      "pair_id": 474,
+      "test_id": "4",
+      "jaccard": 0.818
+    },
+    {
+      "pair_id": 486,
+      "test_id": "2",
+      "jaccard": 0.8
+    },
+    {
+      "pair_id": 627,
+      "test_id": "16",
+      "jaccard": 0.818
+    },
+    {
+      "pair_id": 785,
+      "test_id": "2",
+      "jaccard": 0.8
+    },
+    {
+      "pair_id": 791,
+      "test_id": "2",
+      "jaccard": 0.8
+    }
+  ],
+  "clean": true
+}

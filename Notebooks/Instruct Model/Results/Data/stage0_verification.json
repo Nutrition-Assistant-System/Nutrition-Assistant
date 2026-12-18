@@ -1,0 +1,65 @@
+{
+  "python": "3.13.18",
+  "transformers": "5.27.1",
+  "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "revision": "31b70e2e869a7173562077fd711b654946d38674",
+  "system_prompt": "You are a nutrition and food label assistant. Answer questions about the nutrition values, serving sizes and allergens of foods using USDA FoodData Central and Open Food Facts data, and give each value with its unit. If a food or value is not in your data, say that you don't have that information. Do not give medical, diet or supplement advice; suggest asking a doctor or dietitian instead.",
+  "system_prompt_tokens": 79,
+  "tokenizer": {
+    "class": "GPT2Tokenizer",
+    "vocab_size": 49152,
+    "eos_token": "<|im_end|>",
+    "eos_token_id": 2,
+    "pad_token": "<|im_end|>",
+    "pad_token_id": 2,
+    "bos_token": "<|im_start|>",
+    "im_end_id": 2,
+    "im_start_id": 1,
+    "chat_template_sha256": "872be49dbb638044ad01b60388f48d469ff2980e5f0dccdc22ec907db54d0788"
+  },
+  "token_lengths": {
+    "train": {
+      "min": 122,
+      "max": 197,
+      "mean": 146.8,
+      "p95": 172
+    },
+    "val": {
+      "min": 122,
+      "max": 191,
+      "mean": 146.8,
+      "p95": 171
+    }
+  },
+  "max_total_tokens": 197,
+  "max_length_config": 256,
+  "max_length_decision": "max_length=256 kept: the longest example has 197 tokens (system prompt + question + answer + <|im_end|>), so nothing is truncated.",
+  "examples_longer_than_max_length": [],
+  "threeshot_prompt_max_tokens": 315,
+  "fewshot_ids": [
+    826,
+    432,
+    155
+  ],
+  "split": {
+    "train": 760,
+    "val": 134
+  },
+  "checks": {
+    "n_pairs == 894": "PASS",
+    "13 pair types": "PASS",
+    "30 test questions, fingerprint unchanged": "PASS",
+    "split 760 / 134": "PASS",
+    "all 13 types in both splits": "PASS",
+    "train and val disjoint": "PASS",
+    "no test question in SFT pairs (exact)": "PASS",
+    "no test food/product identifier in SFT pairs": "PASS",
+    "few-shot examples from train split only": "PASS",
+    "tokenizer EOS is <|im_end|>": "PASS",
+    "chat template is ChatML": "PASS",
+    "labels = answer + <|im_end|> only (assistant-only loss), all examples": "PASS",
+    "every example ends with labelled <|im_end|>": "PASS",
+    "no example longer than max_length=256": "PASS"
+  },
+  "all_checks_pass": true
+}

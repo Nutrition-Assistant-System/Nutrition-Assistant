@@ -1,0 +1,73 @@
+{
+  "seed": 42,
+  "val_fraction": 0.15,
+  "n_train": 760,
+  "n_val": 134,
+  "by_type": {
+    "fdc_compare": {
+      "total": 54,
+      "train": 46,
+      "val": 8
+    },
+    "fdc_lookup": {
+      "total": 164,
+      "train": 139,
+      "val": 25
+    },
+    "fdc_portion": {
+      "total": 69,
+      "train": 59,
+      "val": 10
+    },
+    "fdc_scale": {
+      "total": 84,
+      "train": 71,
+      "val": 13
+    },
+    "missing_value": {
+      "total": 14,
+      "train": 12,
+      "val": 2
+    },
+    "off_allergen": {
+      "total": 109,
+      "train": 93,
+      "val": 16
+    },
+    "off_compare": {
+      "total": 59,
+      "train": 50,
+      "val": 9
+    },
+    "off_lookup": {
+      "total": 159,
+      "train": 135,
+      "val": 24
+    },
+    "off_per_serving": {
+      "total": 69,
+      "train": 59,
+      "val": 10
+    },
+    "off_serving": {
+      "total": 39,
+      "train": 33,
+      "val": 6
+    },
+    "refusal": {
+      "total": 30,
+      "train": 26,
+      "val": 4
+    },
+    "salt_vs_sodium": {
+      "total": 20,
+      "train": 17,
+      "val": 3
+    },
+    "unknown_food": {
+      "total": 24,
+      "train": 20,
+      "val": 4
+    }
+  }
+}

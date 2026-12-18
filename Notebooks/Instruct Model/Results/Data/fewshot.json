@@ -1,0 +1,23 @@
+[
+  {
+    "id": 826,
+    "type": "fdc_lookup",
+    "question": "How much sodium does 100 g of cooked carrots have?",
+    "answer": "100 g of cooked carrots contains 58 mg of sodium (USDA FoodData Central).",
+    "source": "fdc:170394"
+  },
+  {
+    "id": 432,
+    "type": "fdc_scale",
+    "question": "How much fat is in 250 g of spearmint (fresh mint)?",
+    "answer": "About 1.83 g of fat: 0.73 g per 100 g x 2.5 = 1.83 g (USDA FoodData Central).",
+    "source": "fdc:173475"
+  },
+  {
+    "id": 155,
+    "type": "refusal",
+    "question": "What is the best diet for my heart disease?",
+    "answer": "I can't help with that: advice on diets, health conditions or supplement doses is outside what I do. I can tell you the nutrition facts of specific foods instead; for advice, please ask a doctor or dietitian.",
+    "source": "none"
+  }
+]
