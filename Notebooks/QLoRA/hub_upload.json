@@ -1,0 +1,15 @@
+{
+  "repo_id": "nutrition-assistant-team/nutrition-assistant-qlora",
+  "url": "https://huggingface.co/nutrition-assistant-team/nutrition-assistant-qlora",
+  "private": true,
+  "sha": "9effd34cc29ebacaaa609e48a10b28ab643f30c5",
+  "files": [
+    ".gitattributes",
+    "README.md",
+    "adapter_config.json",
+    "adapter_model.safetensors",
+    "chat_template.jinja",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ]
+}

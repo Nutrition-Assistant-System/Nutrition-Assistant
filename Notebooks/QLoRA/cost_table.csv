@@ -1,0 +1,4 @@
+key,method,trainable_params,trainable_pct,estimated_gpu_memory_gib,measured_peak_gpu_memory_gib,peak_reserved_gib,training_time_min,steps,adapter_size_mb,best_val_loss,best_step,gpu,accuracy,accuracy_auto_only,refusal_accuracy,key_values_correct,eval_status,status,estimate_error_pct
+lora,LoRA (16-bit base),18087936,1.0459,5.43,4.963,7.986,5.91,144,69.05,0.2793,144,Tesla T4,28.3,22.7,100.0,1,complete,measured,9.4
+qlora,QLoRA (4-bit base),18087936,1.9572,3.28,2.765,5.732,6.94,144,69.05,0.2955,144,Tesla T4,23.3,18.2,100.0,0,complete,measured,18.6
+unsloth,QLoRA with Unsloth,18087936,1.9572,3.28,2.079,2.221,5.01,144,69.05,0.2942,144,Tesla T4,23.3,18.2,100.0,0,complete,measured,57.8
