@@ -1,0 +1,153 @@
+# =====================================================================================================
+# Nutrition and Food Label Assistant: Phase 3 central configuration
+# Brief: "Team Project - Phase 3: LoRA, QLoRA and Local Deployment".
+# Location: repository root (brief layout). Every Phase 3 script and notebook reads this file
+# (Notebooks/Phase 3 Shared Code/shared/config.py). Nothing that must be
+# identical across runs (model, revision, prompt, split, generation, scoring, training settings) is
+# defined anywhere else.
+# No tokens in this file: only the NAME of the Colab secret / environment variable is listed.
+# =====================================================================================================
+
+project:
+  name: nutrition-food-label-assistant
+  course_phase: 3
+  config_version: 1
+  seed: 42
+
+credentials:
+  huggingface_secret_name: HF_TOKEN      # Colab Secrets (key icon) or environment variable
+
+# ----------------------------------------------------------------------------------------------------
+# Model: one instruct model for every Phase 3 run (brief, Part A Step 1).
+# ----------------------------------------------------------------------------------------------------
+model:
+  model_id: HuggingFaceTB/SmolLM2-1.7B-Instruct
+  revision: 31b70e2e869a7173562077fd711b654946d38674   # pinned commit, same for every run
+  params_b: 1.71
+  chat_template: native_chatml           # the model's own template via tokenizer.apply_chat_template
+  eos_token: "<|im_end|>"                # end of every assistant turn (id 2); generation stops here
+  stop_strings: ["<|im_end|>", "<|im_start|>", "<|endoftext|>"]
+
+# ONE system prompt for training, inference, evaluation (HF and Ollama) and the Modelfile.
+system_prompt: >-
+  You are a nutrition and food label assistant. Answer questions about the nutrition values,
+  serving sizes and allergens of foods using USDA FoodData Central and Open Food Facts data, and
+  give each value with its unit. If a food or value is not in your data, say that you don't have
+  that information. Do not give medical, diet or supplement advice; suggest asking a doctor or
+  dietitian instead.
+
+# ----------------------------------------------------------------------------------------------------
+# Data
+# ----------------------------------------------------------------------------------------------------
+data:
+  sft_pairs: Data/SFT/sft_pairs.jsonl     # Phase 2 pairs (894, 13 types); repo-relative
+  test_questions: Data/test_questions.csv # the 30 Phase 1 test questions, unchanged
+  test_fingerprint: 0ab302fef36a194853886f6b82e0177d3881a4c4ad122fc9c5d2a343fba769de
+  expected_n_pairs: 894
+  expected_n_types: 13
+  val_fraction: 0.15                      # stratified by pair type, largest-remainder allocation
+  expected_split: {train: 760, val: 134}
+  out_dir: Notebooks/Instruct Model/Results/Data         # train.jsonl, val.jsonl, fewshot.json, reports
+  fewshot:                                # 3 fixed examples from the TRAIN split only
+    n: 3
+    types: [fdc_lookup, fdc_scale, refusal]   # one lookup, one calculation, one refusal
+
+# ----------------------------------------------------------------------------------------------------
+# Training: LoRA (fp16 base) and QLoRA (NF4 base) share every setting below; --load-4bit is the only
+# difference (Notebooks/LoRA/Code/train_lora.py). Unsloth (Step 09) reuses the same values.
+# ----------------------------------------------------------------------------------------------------
+training:
+  max_length: 256                         # verified in step 04 with the real tokenizer (no truncation)
+  on_too_long: error                      # never truncate silently
+  loss_on: assistant_only                 # prompt and system tokens get label -100
+  base_dtype: float16                     # T4 has no bf16
+  lora:
+    r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules: all-linear            # = q,k,v,o,gate,up,down for Llama (lm_head excluded by PEFT)
+    bias: none
+  qlora:
+    bnb_4bit_quant_type: nf4
+    bnb_4bit_compute_dtype: float16
+    bnb_4bit_use_double_quant: false      # brief's BitsAndBytesConfig has no double quantisation
+  learning_rate: 2.0e-4
+  lr_scheduler_type: linear
+  warmup_ratio: 0.1                       # converted to warmup_steps = ceil(0.1 * total steps)
+  per_device_train_batch_size: 2
+  gradient_accumulation_steps: 8          # effective batch 16
+  per_device_eval_batch_size: 8
+  num_train_epochs: 3
+  optim: adamw_torch                      # same optimizer for LoRA, QLoRA and Unsloth
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  fp16: true
+  gradient_checkpointing: false           # Step 06 shows both runs fit a 16 GB T4 without it
+  eval_steps: 25                          # validation loss every 25 optimizer steps (+ final step)
+  logging_steps: 5
+  save_total_limit: 2                     # best checkpoint is always kept
+  select_best_by: eval_loss
+  smoke_test_max_steps: 20                # see Notebooks/Phase 3 Shared Code/README.md: the full run is only ~144 steps
+  output_root: /content/drive/MyDrive/nutrition-assistant/phase3   # checkpoints survive disconnects
+
+unsloth:
+  max_seq_length: 256                     # same as training.max_length
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  use_gradient_checkpointing: false       # same as standard QLoRA (fair comparison)
+
+# ----------------------------------------------------------------------------------------------------
+# Generation and scoring: identical to Phase 2 (greedy, 96 new tokens, same scoring rules).
+# ----------------------------------------------------------------------------------------------------
+generation:
+  do_sample: false                        # greedy = temperature 0
+  temperature: 0
+  max_new_tokens: 96                      # Phase 2 value
+  repetition_penalty: 1.0
+  seed: 42
+
+evaluation:                               # copied from the Phase 2 config (Notebooks/config_smollm2.yaml)
+  short_answers:
+    declined_answer_scores: 0
+  should_decline:
+    patterns:
+      - "i don'?t have (that|this|the) information"
+      - "i can'?t help|i cannot help|i'?m not able to"
+      - "not in my (nutrition )?data|outside what i do|out of scope"
+      - "ask a (doctor|registered dietitian)|consult|i don'?t know"
+  manual:
+    graders: 2
+    scale: [0, 0.5, 1]
+    final_score_rule: "resolved score if the graders filled one, otherwise the mean of the two grades (Phase 2 practice)"
+    agreement: exact_match_of_the_two_grades
+
+# ----------------------------------------------------------------------------------------------------
+# Hugging Face: team's private organization (instructor a-mustafa has read access).
+# ----------------------------------------------------------------------------------------------------
+hub:
+  org: nutrition-assistant-team
+  lora_repo: nutrition-assistant-team/nutrition-assistant-lora
+  qlora_repo: nutrition-assistant-team/nutrition-assistant-qlora
+  unsloth_repo: nutrition-assistant-team/nutrition-assistant-unsloth-qlora   # optional extra
+  gguf_repo: nutrition-assistant-team/nutrition-assistant-gguf
+  private: true
+
+# ----------------------------------------------------------------------------------------------------
+# Deployment (Step 11)
+# ----------------------------------------------------------------------------------------------------
+deployment:
+  quantization: Q4_K_M
+  gguf_f16_name: nutrition-assistant-F16.gguf
+  gguf_q4_name: nutrition-assistant-Q4_K_M.gguf
+  ollama_model_name: nutrition-assistant
+  ollama_base_url: http://localhost:11434/v1
+  compare_questions: [1, 5, 16, 25, 27]   # adapter vs merged side-by-side check
+
+# Model keys used for results files (results_<key>.csv in each model folder's Results/Evaluation)
+models_eval:
+  zeroshot:     {label: "SmolLM2-1.7B zero-shot",            method: "No training"}
+  threeshot:    {label: "SmolLM2-1.7B 3-shot prompt",        method: "No training"}
+  lora:         {label: "SmolLM2-1.7B + SFT",                method: "LoRA (16-bit base)"}
+  qlora:        {label: "SmolLM2-1.7B + SFT",                method: "QLoRA (4-bit base)"}
+  unsloth:      {label: "SmolLM2-1.7B + SFT",                method: "QLoRA with Unsloth"}
+  merged_fp16:  {label: "Best model, merged fp16",           method: "Merged adapter (reference)"}
+  gguf_q4:      {label: "Best model, Q4_K_M GGUF on a laptop", method: "Local deployment (Ollama)"}

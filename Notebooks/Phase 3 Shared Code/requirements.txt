@@ -1,0 +1,13 @@
+# Phase 3 (Colab T4). torch: use the version preinstalled in Colab (recorded in every metrics.json).
+# Latest releases on 2026-12-12; the CPU pipeline checks ran with these versions. GPU runs record their versions.
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
+bitsandbytes==0.51.0
+huggingface_hub>=1.0
+pandas
+pyyaml
+matplotlib
+gguf>=0.17
+sentencepiece
+protobuf

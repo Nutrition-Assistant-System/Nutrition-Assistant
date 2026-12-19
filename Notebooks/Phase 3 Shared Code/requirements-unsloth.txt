@@ -1,0 +1,6 @@
+# Step 09 only, in a FRESH Colab runtime. Unsloth pins its own torch/transformers/peft/trl versions.
+unsloth==2026.12.8
+unsloth_zoo==2026.12.6
+pandas
+pyyaml
+matplotlib
